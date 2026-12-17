@@ -134,12 +134,12 @@ class Calculator(object):
         return self.z_score_measurement('wfa', weight=weight, muac=None, age_in_months=age_in_months, sex=sex, height=None)
 
     def zScore_wfl(self, weight=None, muac=None, age_in_months=None, sex=None, height=None):
-        if(D(age_in_months) > 24):
+        if(D(age_in_months) >= 24):
             return self.zScore_wfh(weight, muac, age_in_months, sex, height)
         return self.z_score_measurement('wfl', weight=weight, muac=None, age_in_months=age_in_months, sex=sex, height=height)
 
     def zScore_wfh(self, weight=None, muac=None, age_in_months=None, sex=None, height=None):
-        if(D(age_in_months) <= 24):
+        if(D(age_in_months) < 24):
             return self.zScore_wfl(weight, muac, age_in_months, sex, height)
         return self.z_score_measurement('wfh', weight=weight, muac=None, age_in_months=age_in_months, sex=sex, height=height)
 
